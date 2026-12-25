@@ -16,12 +16,19 @@ APP_REVISION ?= 1
 APP_DIR ?= /int/apps/$(APP_SLUG)
 
 # Build parameters
+# TEST=1: the release build with this app's own log on the card: for runs on
+# the badge when AppFS is short of room (13 pages of 64 KB).
 # RELEASE=1: no log or console (sdkconfigs/release, which keeps the crash
 # record), in a build folder of its own.
 RELEASE ?= 0
 ifeq ($(RELEASE), 1)
 VARIANT := -release
 VARIANT_SDKCONFIG := ;sdkconfigs/release
+endif
+TEST ?= 0
+ifeq ($(TEST), 1)
+VARIANT := -test
+VARIANT_SDKCONFIG := ;sdkconfigs/test
 endif
 IDF_VERSION ?= v6.0.2
 BUILD ?= build/$(DEVICE)$(VARIANT)
@@ -44,7 +51,7 @@ else
 $(error "This example runs on the Tanmatsu only: DEVICE=tanmatsu")
 endif
 
-IDF_PARAMS := -B $(BUILD) -DDEVICE=$(DEVICE) -DSDKCONFIG_DEFAULTS="$(SDKCONFIG_DEFAULTS)" -DSDKCONFIG=$(SDKCONFIG) -DIDF_TARGET=$(IDF_TARGET)
+IDF_PARAMS := -B $(BUILD) -DDEVICE=$(DEVICE) -DSDKCONFIG_DEFAULTS="$(SDKCONFIG_DEFAULTS)" -DSDKCONFIG=$(SDKCONFIG) -DIDF_TARGET=$(IDF_TARGET) -DTEST=$(TEST)
 
 export IDF_PATH
 export IDF_TOOLS_PATH

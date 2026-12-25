@@ -1,0 +1,11 @@
+# Added to the device's sdkconfig for make build TEST=1: a log on the card in 13 pages of AppFS. No log lines
+# but this app's own and those of the drivers it tests (main/CMakeLists.txt): the texts of all of ESP-IDF's
+# errors alone are 58 KB. No console, ESP-IDF's code for size. This app's own code keeps its optimisation (main/CMakeLists.txt).
+CONFIG_LOG_DEFAULT_LEVEL_NONE=y
+# CONFIG_LOG_DEFAULT_LEVEL_INFO is not set
+CONFIG_LOG_MAXIMUM_EQUALS_DEFAULT=y
+CONFIG_ESP_CONSOLE_NONE=y
+# CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG is not set
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+# CONFIG_COMPILER_OPTIMIZATION_PERF is not set
+# CONFIG_FREERTOS_USE_TRACE_FACILITY is not set

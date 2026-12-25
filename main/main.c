@@ -220,6 +220,7 @@ static void film_task(void* arg) {
     }
 }
 void app_main(void) {
+    esp_log_level_set("*", ESP_LOG_INFO);      // a TEST=1 build starts at errors only
     const bool crashed = tpk_crashlog_pending(); esp_err_t r = nvs_flash_init(); (void)r;
     const bsp_configuration_t cfg = {.display = {.requested_color_format = BSP_DISPLAY_COLOR_FORMAT_16_565RGB, .num_fbs = 2}};
     if ((r = bsp_device_initialize(&cfg)) != ESP_OK) { ESP_LOGE(TAG, "BSP: %s", esp_err_to_name(r)); return; }

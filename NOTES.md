@@ -98,7 +98,7 @@ Esc and the other keys were not pressed: nobody was there, all runs were autorun
 
 ## Seen and heard
 
-- **Pictures**: screenshots of the panel's own framebuffer, 24 of them, all scenes and the last page, looked at on the PC: colours, words
+- **Pictures**: screenshots of the panel's own framebuffer, 21 of them, all scenes and the last page, looked at on the PC: colours, words
   and direction are right. The laptop's camera gave black pictures, so nobody has seen the glass itself.
 - **Sound**: recorded with the laptop's microphone at volume 60 and 85, and held against `desktop/wav`'s rendering by their spectrograms
   (450 to 3000 Hz). At 85 five recordings of 30 s each match at one place: r 0.32 to 0.46, the next best place 0.13 to 0.35; the
@@ -127,8 +127,9 @@ Esc and the other keys were not pressed: nobody was there, all runs were autorun
 
 - **ESP-IDF v6.0.2, `jpeg_encoder_process()`**: it invalidates the output buffer only after the DMA has written it, not before (the decoder
   does both, jpeg_decode.c:330). `jpeg_alloc_encoder_mem()` hands out memory that it has just cleared, so its zeros can still be in the
-  cache; a line that is written back in between wipes part of the file. Two of 13 screenshots had 256 and 384 zero bytes on a border of 128
-  bytes, and a wrong picture from there on. With `esp_cache_msync(C2M | INVALIDATE)` before the call: 13 of 13 good, 8 of them checked byte by byte.
+  cache; a line that is written back in between wipes part of the file. Two of the 11 screenshots of the film that were looked at had 256 and 384 zero bytes on a border of 128
+  bytes, and a wrong picture from there on. With `esp_cache_msync(C2M | INVALIDATE)` before the call the 8 that were fetched are good,
+  the same two moments among them (the other 5 of that run were not fetched).
 - Port kit: none found. `tpk_display`, `tpk_audio`, `tpk_sdlog` and `tpk_crashlog` did what they should.
 - Not a fault, but know it: without `CONFIG_FREERTOS_USE_TRACE_FACILITY` `tpk_crashlog` has no stall detector, so TEST and release builds have none.
 

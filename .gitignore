@@ -11,3 +11,4 @@ desktop/wav
 .IDF_TOOLS_PATH
 __pycache__/
 build.log
+desktop/lpsim

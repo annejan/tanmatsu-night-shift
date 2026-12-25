@@ -6,3 +6,5 @@ wav: wav.c ../lp/band.c $(wildcard ../lp/*.h)
 	$(CC) $(FLAGS) -o $@ wav.c ../lp/band.c
 shift: main.c $(wildcard ../src/*.c ../src/*.h ../lp/*)
 	$(CC) $(FLAGS) -o $@ main.c $(wildcard ../src/*.c) ../lp/band.c -lm -lpthread
+lpsim: lpsim.c ../lp/band.c $(wildcard ../lp/*.h)
+	$(CC) $(FLAGS) -o $@ lpsim.c ../lp/band.c

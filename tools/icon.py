@@ -2,37 +2,26 @@
 # SPDX-FileCopyrightText: 2026 Anne Jan Brouwer
 # SPDX-License-Identifier: MIT
 #
-# The app's icons, made by code as the film is: the sun half over the dark curve of a world, the thin
-# blue line of its air, a few stars. tools/icon.py [FOLDER] writes icon16.png, icon32.png and icon64.png
-# there (metadata/ if no folder is given). Each size is drawn on its own, 8 times as large, and scaled
-# down: the small ones get a larger sun and a thicker line of air, so that they still read.
-import math, sys
-from PIL import Image
+# The app's icons, made by code: a house at night under a moon, one window lit. tools/icon.py [FOLDER]
+# writes icon16.png, icon32.png and icon64.png there (metadata/ if none is given). Each is drawn on its
+# own, 8 times as large, and scaled down; the smallest has fewer windows.
+import sys
+from PIL import Image, ImageDraw
 
 def icon(size):
-    n = size * 8; img = Image.new("RGB", (n, n)); px = img.load()
-    small = size <= 16
-    sun_r = (.20 if small else .17) * n; sun_x, sun_y = .5 * n, .60 * n           # the sun stands on the curve
-    world_r = 1.15 * n; world_x, world_y = .5 * n, sun_y + world_r                # the world: a large circle, its top at the sun's middle
-    air = (.050 if small else .034) * n                                           # how far the air glows above the curve
-    stars = [(.14, .13, 1.0), (.80, .10, .8), (.63, .27, .6), (.27, .34, .7), (.90, .38, .5), (.08, .47, .5), (.44, .09, .5)]
-    for y in range(n):
-        for x in range(n):
-            ds = math.hypot(x - sun_x, y - sun_y); dw = math.hypot(x - world_x, y - world_y) - world_r      # dw: above the world's curve when positive
-            v = y / n; r, g, b = 4 + 14 * v, 5 + 16 * v, 14 + 44 * v                                # the sky: black to a deep blue
-            if not small:
-                for sx, sy, k in stars:
-                    d = math.hypot(x - sx * n, y - sy * n) / (.012 * n); a = k * max(0.0, 1 - d) ** 2 * 255; r += a; g += a; b += a
-            glow = math.exp(-max(0.0, ds - sun_r) / (.075 * n)); wide = .22 * math.exp(-max(0.0, ds - sun_r) / (.30 * n))        # the light around the sun: near and far
-            r += 255 * glow + 255 * wide; g += 190 * glow ** 1.4 + 150 * wide; b += 110 * glow ** 2 + 90 * wide
-            if ds < sun_r + 1.5: k = min(1.0, (sun_r + 1.5 - ds) / 3); r += (255 - r) * k; g += (246 - g) * k; b += (224 - b) * k   # the sun itself
-            near = math.exp(-abs(x - sun_x) / (.34 * n))                                             # the air is lit near the sun
-            if dw >= 0: k = math.exp(-dw / air) * (.30 + .70 * near); r += 110 * k; g += 180 * k; b += 255 * k
-            else:
-                k = min(1.0, -dw / 3)                                                                # the world: dark, a little light on its edge
-                e = math.exp(dw / (air * .8)) * near
-                r += (6 + 60 * e - r) * k; g += (8 + 70 * e - g) * k; b += (16 + 110 * e - b) * k
-            px[x, y] = (min(255, int(r)), min(255, int(g)), min(255, int(b)))
+    n = size * 8; img = Image.new("RGB", (n, n)); d = ImageDraw.Draw(img); u = n / 64; small = size <= 16
+    for y in range(n): v = y / n; d.line((0, y, n, y), fill=(int(14 + 50 * v), int(18 + 32 * v), int(58 + 62 * v)))
+    def box(x, y, w, h, c): d.rectangle((x * u, y * u, (x + w) * u - 1, (y + h) * u - 1), fill=c)
+    r = 9 if small else 7.5; d.ellipse(((49 - r) * u, (13 - r) * u, (49 + r) * u, (13 + r) * u), fill=(255, 240, 200)); sky = (20, 24, 68); d.ellipse(((45 - r) * u, (10 - r) * u, (45 + r) * u, (10 + r) * u), fill=sky)
+    if not small:
+        for x, y in ((9, 8), (25, 5), (33, 15), (58, 30), (5, 22)): box(x, y, 1.4, 1.4, (220, 226, 255))
+    box(8, 25, 48, 39, (112, 52, 58)); box(5, 21, 54, 5, (236, 240, 255)); box(14, 13, 7, 9, (84, 40, 50)); box(13, 11, 9, 3, (236, 240, 255))
+    cols, rows, w, h = (2, 1, 15, 22) if small else (3, 2, 10, 13)
+    for j in range(rows):
+        for i in range(cols):
+            x = 8 + (48 - cols * w) / (cols + 1) * (i + 1) + w * i; y = 26 + (38 - rows * h) / (rows + 1) * (j + 1) + h * j; lit = (i, j) == (cols - 1, rows - 1)
+            box(x - 1.2, y - 1.2, w + 2.4, h + 2.4, (220, 210, 214)); box(x, y, w, h, (255, 204, 96) if lit else (28, 34, 84))
+            if not small: box(x + w / 2 - .6, y, 1.2, h, (220, 210, 214))
     return img.resize((size, size), Image.LANCZOS)
 
 folder = sys.argv[1] if len(sys.argv) > 1 else "metadata"

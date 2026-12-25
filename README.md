@@ -4,7 +4,7 @@ A demo of two minutes and ten seconds for the Tanmatsu badge (ESP32-P4, no GPU).
 cores of the chip are in bed in the cellar. The small one, the low-power core that nobody asks for anything,
 has the night shift: it plays all of the music.
 
-**State:** version 1.0.0. It runs on the badge at 30 pictures a second, and the LP core is 29 % busy with the music.
+**State:** version 1.0.0, in the badge's app repository as "Night Shift". It runs on the badge at 30 pictures a second, and the LP core is 29 % busy with the music.
 NOTES.md has what was measured and how, and what was not tested.
 
 | | |

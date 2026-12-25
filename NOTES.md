@@ -5,11 +5,14 @@ Folder and working title: "Third Core". Begun 2026-12-25.
 ## State
 
 - **Runs on the badge since 2026-12-25, 09:38.** The whole film played three times, the crash test and two short runs
-  went as meant, and every run ended in the launcher. The release build (806544 bytes, 13 pages) is installed.
+  went as meant, and every run ended in the launcher. The release build is 806544 bytes, 13 pages.
 - In the night before, AppFS had no free page, so the first run had to wait until the owner had apps removed.
 - `make build TEST=1` is the build for measuring: the log on the card, 823696 bytes, also 13 pages.
-- The owner has watched the film (2026-12-25: "that was fun") and asked for the release, 1.0.0. No remarks on the glass, the sound
-  or the keys apart, so the open questions below stand.
+- **1.0.0 is released** (2026-12-25, tag v1.0.0, 173ba49) and in the store (Nicolai-Electronics/app-repository pull request 363).
+  The binary that GitHub Actions built ran on the badge from start to end: 30.0 pictures a second, 0 of 3898 late, LP core 29 % busy,
+  then the launcher. AppFS had the same CRC-32 as the file.
+- The owner watched it that day: "that was fun", "it looks great". Nothing was said about the sound. The first run by hand left a
+  picture-card.jpg on the card, so the S key works; the other keys and headphones are not confirmed.
 
 ## Decisions
 
@@ -100,7 +103,7 @@ Esc and the other keys were not pressed: nobody was there, all runs were autorun
 ## Seen and heard
 
 - **Pictures**: screenshots of the panel's own framebuffer, 21 of them, all scenes and the last page, looked at on the PC: colours, words
-  and direction are right. The laptop's camera gave black pictures, so nobody has seen the glass itself.
+  and direction are right. The laptop's camera gave black pictures. The owner has seen the glass since: "it looks great".
 - **Sound**: recorded with the laptop's microphone at volume 60 and 85, and held against `desktop/wav`'s rendering by their spectrograms
   (450 to 3000 Hz). At 85 five recordings of 30 s each match at one place: r 0.32 to 0.46, the next best place 0.13 to 0.35; the
   empty room gives 0.08. Three that follow each other lie at 25.60, 57.20 and 88.80 s of the song. The first third and the last third
@@ -120,9 +123,9 @@ Esc and the other keys were not pressed: nobody was there, all runs were autorun
 
 ## Open questions
 
-- How it looks on the glass and how it sounds, to a person. Headphones were not tried.
+- How it sounds, to a person. Headphones were not tried.
 - Words on the brass (seconds 46 to 60) and "MORNING" over the windows are readable, but not calm.
-- The keys on the badge itself.
+- F1, Esc and the volume keys on the badge itself (S works).
 
 ## Faults found
 

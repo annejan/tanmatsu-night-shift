@@ -227,7 +227,7 @@ void app_main(void) {
     bool disk = false; for (int i = 0; i < 3 && !disk; i++) { disk = bsp_storage_mount(BSP_STORAGE_TYPE_SDCARD, "/sd") == ESP_OK; if (!disk) vTaskDelay(pdMS_TO_TICKS(300)); }
     if (disk) { mkdir(DATA_DIR, 0777); tpk_sdlog_start(DATA_DIR "/log.txt", DATA_DIR "/log.old.txt"); }
     char elf[17]; esp_app_get_elf_sha256(elf, sizeof elf); ESP_LOGI(TAG, "Night Shift %s, ELF %s, card %d", esp_app_get_description()->version, elf, disk);
-    tpk_crashlog_report(); tpk_sdlog_flush();
+    tpk_crashlog_report(); band_left(); tpk_sdlog_flush();
     if (crashed) { ESP_LOGW(TAG, "The last run crashed: back to the launcher"); tpk_sdlog_stop(); bsp_device_restart_to_launcher(); return; }
     tpk_crashlog_watch();
     if (xTaskCreatePinnedToCore(helper_task, "helper", 8192, NULL, 5, &helper, 1) != pdPASS || xTaskCreatePinnedToCore(film_task, "film", 12288, NULL, 5, &film, 0) != pdPASS) ESP_LOGE(TAG, "No memory for the tasks");

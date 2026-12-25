@@ -6,6 +6,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include "../lp/band.h"
+void  band_left(void);                      // logs what an earlier run left in the LP core: 3 is asleep by itself (STATE_GONE)
 bool  band_init(void);                      // loads and starts the LP core, then the sound's task
 void  band_play(int bar);                   // from the first beat of that bar; waits until there is sound
 void  band_quiet(void);

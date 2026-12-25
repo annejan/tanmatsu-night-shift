@@ -21,7 +21,7 @@
 
 static const char TAG[] = "hw";
 #define ROOM(n) (((n) + 127) & ~(size_t)127)
-#define FILL_CPU 24000          // pixels: under this the CPU fills faster than the PPA (hw_bench(), NOTES.md)
+#define FILL_CPU 32000          // pixels: under this the CPU fills faster than the PPA, its write back counted (hw_bench(): even between 24000 and 48000)
 static jpeg_decoder_handle_t unpack; static ppa_client_handle_t fill, blend; static async_memcpy_handle_t dma; static SemaphoreHandle_t copied; static bool copying;
 static uint8_t* veil;           // the fade's foreground: its bytes do not count, but it must be there
 
@@ -86,7 +86,9 @@ bool hw_shot(const uint16_t* panel, const char* name) {
     const ppa_srm_oper_config_t t = {.in = {.buffer = panel, .pic_w = BIG_H, .pic_h = BIG_W, .block_w = BIG_H, .block_h = BIG_W, .srm_cm = PPA_SRM_COLOR_MODE_RGB565}, .out = {.buffer = up, .buffer_size = raw, .pic_w = BIG_W, .pic_h = BIG_H, .srm_cm = PPA_SRM_COLOR_MODE_RGB565}, .rotation_angle = PPA_SRM_ROTATION_ANGLE_90, .scale_x = 1, .scale_y = 1, .mode = PPA_TRANS_MODE_BLOCKING};
     ok = ok && ppa_do_scale_rotate_mirror(turn, &t) == ESP_OK; const int64_t a = plat_us();
     const jpeg_encode_cfg_t q = {.src_type = JPEG_ENCODE_IN_FORMAT_RGB565, .sub_sample = JPEG_DOWN_SAMPLING_YUV420, .image_quality = 88, .width = BIG_W, .height = BIG_H};
-    if (ok) { const esp_err_t r = jpeg_encoder_process(pack, &q, (const uint8_t*)up, BIG_W * BIG_H * 2, out, room, &n); ok = r == ESP_OK; if (!ok) ESP_LOGE(TAG, "The screenshot did not pack: %s", esp_err_to_name(r)); }
+    // The buffer comes cleared, with its zeros still in the cache, and the driver throws them away only after the encoder has written:
+    // a line that leaves the cache in between wipes 128 bytes of the file. So write them back first.
+    if (ok) { esp_cache_msync(out, room, ESP_CACHE_MSYNC_FLAG_DIR_C2M | ESP_CACHE_MSYNC_FLAG_INVALIDATE | ESP_CACHE_MSYNC_FLAG_UNALIGNED); const esp_err_t r = jpeg_encoder_process(pack, &q, (const uint8_t*)up, BIG_W * BIG_H * 2, out, room, &n); ok = r == ESP_OK; if (!ok) ESP_LOGE(TAG, "The screenshot did not pack: %s", esp_err_to_name(r)); }
     const int us = (int)(plat_us() - a); if (ok) { FILE* f = fopen(name, "wb"); ok = f && fwrite(out, 1, n, f) == n; if (f) fclose(f); ESP_LOGI(TAG, "Screenshot %s: %u bytes, packed in %d us%s", name, (unsigned)n, us, ok ? "" : ", not written"); }
     free(up); free(out); return ok;
 }

@@ -45,6 +45,10 @@ static bool load(void) {        // the LP core with its program, from its reset
     for (int i = 0; i < 50 && LP->state != STATE_READY; i++) vTaskDelay(1);
     return LP->state == STATE_READY;
 }
+void band_left(void) {
+    const uint32_t c = LP->hz_cycles, st = LP->state, b = LP->blocks; vTaskDelay(pdMS_TO_TICKS(20));
+    ESP_LOGI(TAG, "From before this start: LP core state %u, %u blocks, its counter %s", (unsigned)st, (unsigned)b, LP->hz_cycles == c ? "stands still" : "RUNS");
+}
 bool band_init(void) {
     LP->echo = heap_caps_aligned_calloc(128, 1, ECHO * 4, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
     runs = load(); ESP_LOGI(TAG, "LP core: a program of %u bytes, state %u, its echo at %p in the HP RAM", (unsigned)(bin_b - bin_a), (unsigned)LP->state, LP->echo);

@@ -21,6 +21,7 @@ Night Shift
 
 Night Shift is a demo for the Tanmatsu.
 Copyright (c) 2026 Anne Jan Brouwer.
+Source: https://github.com/annejan/tanmatsu-night-shift
 
 The parts of the app have these licences:
 

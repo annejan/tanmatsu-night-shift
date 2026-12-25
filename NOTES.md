@@ -8,7 +8,8 @@ Folder and working title: "Third Core". Begun 2026-12-25.
   went as meant, and every run ended in the launcher. The release build (806544 bytes, 13 pages) is installed.
 - In the night before, AppFS had no free page, so the first run had to wait until the owner had apps removed.
 - `make build TEST=1` is the build for measuring: the log on the card, 823696 bytes, also 13 pages.
-- Not checked by a person: nobody has watched the panel or listened. See "Seen and heard".
+- The owner has watched the film (2026-12-25: "that was fun") and asked for the release, 1.0.0. No remarks on the glass, the sound
+  or the keys apart, so the open questions below stand.
 
 ## Decisions
 

@@ -4,8 +4,8 @@ A demo of two minutes and ten seconds for the Tanmatsu badge (ESP32-P4, no GPU).
 cores of the chip are in bed in the cellar. The small one, the low-power core that nobody asks for anything,
 has the night shift: it plays all of the music.
 
-**State:** it runs on the badge at 30 pictures a second (2026-12-25). The LP core is 29 % busy with the music. Nobody has watched or
-heard it on the badge yet; NOTES.md has what was measured and how.
+**State:** version 1.0.0. It runs on the badge at 30 pictures a second, and the LP core is 29 % busy with the music.
+NOTES.md has what was measured and how, and what was not tested.
 
 | | |
 |---|---|
@@ -38,6 +38,8 @@ Pictures made on a PC by the same code.
 
 ## Build and run
 
+- Get the code with its submodule: `git clone --recursive https://github.com/annejan/tanmatsu-night-shift`.
+- Or take `nightshift-tanmatsu.bin` from the releases: `badgelink.sh appfs upload com.annejan.nightshift "Night Shift" 1 nightshift-tanmatsu.bin`.
 - `make build DEVICE=tanmatsu` (ESP-IDF v6.0.2), `make install DEVICE=tanmatsu`, `make run DEVICE=tanmatsu`. `RELEASE=1` has no log, `TEST=1` is as small and logs to the card.
 - `make -C desktop`: the same code on a PC. `desktop/shift FPS OUT.raw [FROM TO]` writes pictures, `desktop/wav OUT.wav` the music, `tools/sheet.sh` a sheet of pictures.
 - `tools/lpsim.sh`: runs the LP core's binary in a small simulator and holds its samples against the PC build.

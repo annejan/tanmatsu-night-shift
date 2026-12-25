@@ -45,3 +45,7 @@ Pictures made on a PC by the same code.
 Keys: F1 plays it again, S takes a picture, the volume keys work, Esc leaves.
 
 A run with nobody at the badge: a line in `/sd/thirdcore/autorun.txt`, see the top of `main/main.c`.
+
+## Licence
+
+MIT. The binary also has parts of tanmatsu-port-kit under BSD-2-Clause (`metadata/LICENSE`).
